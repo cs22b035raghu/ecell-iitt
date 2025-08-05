@@ -29,6 +29,8 @@ export default function Navbar() {
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
 
   return (
     <>
@@ -77,6 +79,36 @@ export default function Navbar() {
                 <li>
                   <Link to="/Team" className={`block py-2 px-3 ${location.pathname=='/Team' && 'text-blue-800'} hover:text-blue-800`}>Team</Link>
                 </li>
+<li className="relative">
+  <button
+    onClick={() => setDropdownOpen(!dropdownOpen)}
+    className="block py-2 px-3 cursor-pointer hover:text-blue-800"
+  >
+    E-Resources
+  </button>
+  {dropdownOpen && (
+    <ul className="absolute bg-white shadow-md mt-2 rounded-md z-50 w-52">
+      <li>
+        <Link to="/eresources/idea-validation" className="block px-4 py-2 hover:bg-gray-100">Idea Validation</Link>
+      </li>
+      <li>
+        <Link to="/eresources/business-models" className="block px-4 py-2 hover:bg-gray-100">Business Models</Link>
+      </li>
+      <li>
+        <Link to="/eresources/funding-basics" className="block px-4 py-2 hover:bg-gray-100">Funding Basics</Link>
+      </li>
+      <li>
+        <Link to="/eresources/pitching" className="block px-4 py-2 hover:bg-gray-100">Pitching</Link>
+      </li>
+      <li>
+        <Link to="/eresources/startup-legalities" className="block px-4 py-2 hover:bg-gray-100">Startup Legalities</Link>
+      </li>
+    </ul>
+  )}
+</li>
+
+
+
               </ul>
             </div>
           </div>

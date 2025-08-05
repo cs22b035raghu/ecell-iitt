@@ -11,6 +11,7 @@ import Navbar from './components/navbar';
 import Footer from './components/footer';
 import Admin from './AdminUI';
 import Login from './AdminPages/Login';
+import EResourcePage from './Pages/EResourcePage';
 
 function UserUI() {
   const eventfun =() =>{
@@ -29,6 +30,7 @@ function UserUI() {
         <Route path='Events/' element={<EventsPage />}/>
         <Route path='Gallery/' element={<GalleryPage />}/>
         <Route path='Login/' element={<Login />} />
+        <Route path="/eresources/:topic" element={<EResourcePage />} />
       </Routes>
       {/* <Footer></Footer> */}
     </>
